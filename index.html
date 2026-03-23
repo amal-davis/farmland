@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmExpo | Secure Your Stall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b0004a",
+            secondary: "#843ab4",
+            tertiary: "#af004f",
+            "primary-container": "#d81b60",
+            "secondary-container": "#cc80fd",
+            "surface": "#f8fafb",
+            "surface-container-low": "#f2f4f5",
+            "surface-container": "#eceeef",
+            "surface-container-high": "#e6e8e9",
+            "surface-container-highest": "#e1e3e4",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#191c1d",
+            "on-surface-variant": "#5a4044",
+            "outline": "#8e6f74",
+            "outline-variant": "#e3bdc3",
+          },
+          fontFamily: {
+            headline: ["Manrope", "sans-serif"],
+            body: ["Work Sans", "sans-serif"],
+            label: ["Inter", "sans-serif"],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    html { scroll-padding-top: 80px; }
+    .grad-text {
+      background: linear-gradient(135deg, #843ab4, #b0004a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-grad {
+      background: linear-gradient(135deg, #843ab4, #b0004a);
+    }
+    .stat-card { transition: transform 0.2s; }
+    .stat-card:hover { transform: translateY(-3px); }
+    .pricing-card { transition: box-shadow 0.2s, transform 0.2s; }
+    .pricing-card:hover { box-shadow: 0 20px 40px rgba(176,0,74,0.12); transform: translateY(-4px); }
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      .sticky-mobile-cta { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+    }
+
+    /* ── Video Hero ── */
+    .video-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .video-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .video-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,2,20,0.55) 0%,
+        rgba(30,5,50,0.65) 50%,
+        rgba(10,2,20,0.80) 100%
+      );
+      z-index: 1;
+    }
+    .video-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-video-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      margin-bottom: 1rem;
+    }
+    .hero-video-title span {
+      background: linear-gradient(135deg, #d084ff, #ff6eb4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .event-info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 2rem;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .event-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .event-info-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d084ff, #ff6eb4);
+      flex-shrink: 0;
+    }
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-strip-item { text-align: center; }
+    .stat-strip-item .num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      background: linear-gradient(135deg, #d084ff, #ff6eb4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-strip-item .lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      font-weight: 700;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+<!-- ─── TOP NAV ─────────────────────────────────────────────────────────── -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center px-4 sm:px-8 h-16 sm:h-20 max-w-7xl mx-auto">
+    <div class="flex items-center">
+  <img
+    src="static/images/Logo_Farmland_1.webp"
+    alt="FarmExpo Logo"
+    class="h-14 sm:h-16 w-auto object-contain"
+  />
+</div>
+    <div class="hidden md:flex gap-6 lg:gap-8 items-center">
+      <a href="#home" class="text-primary border-b-2 border-primary pb-1 font-headline font-bold text-sm tracking-tight">Home</a>
+      <a href="#about" class="text-slate-600 font-medium hover:text-secondary transition-colors text-sm">About Us</a>
+      <a href="#pricing" class="text-slate-600 font-medium hover:text-secondary transition-colors text-sm">Pricing</a>
+      <a href="#contact" class="text-slate-600 font-medium hover:text-secondary transition-colors text-sm">Contact Us</a>
+      <a href="#contact" class="btn-grad text-white px-5 py-2 rounded-full font-bold text-sm hover:opacity-90 active:scale-95 transition-all">
+        Book Now
+      </a>
+    </div>
+    <div class="md:hidden">
+      <a href="#contact" class="btn-grad text-white px-4 py-2 rounded-full font-bold text-xs hover:opacity-90 transition-all">
+        Book Now
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ─── VIDEO HERO ────────────────────────────────────────────────────────── -->
+<section class="video-hero" id="home">
+
+  <!-- Background video (farmland/nature) -->
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="static/images/9062575-sd_960_540_30fps.mp4" type="video/mp4"/>
+    <source src="static/images/9062575-sd_960_540_30fps.mp4" type="video/mp4"/>
+  </video>
+
+  <!-- Overlay -->
+  <div class="video-hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="video-hero-content">
+
+    <!-- Badge -->
+    <div class="date-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Farm &amp; Farmland Expo 2026
+    </div>
+
+    <!-- Heading -->
+    <h1 class="hero-video-title">
+      Secure Your Stall at<br>
+      <span>Farm &amp; Farmland Expo</span><br>
+      Limited Spaces Available
+    </h1>
+
+    <!-- Event info bar -->
+    <div class="event-info-bar">
+      <div class="event-info-item">
+        <span class="dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.7"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        9th &amp; 10th May 2026
+      </div>
+      <div class="event-info-item">
+        <span class="dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.7"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Exhibition Centre, Bengaluru
+      </div>
+      <div class="event-info-item">
+        <span class="dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        27,000+ Visitors Expected
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+      <a href="#floorplan"
+         style="background:linear-gradient(135deg,#843ab4,#b0004a);color:#fff;padding:0.85rem 2rem;border-radius:999px;font-weight:700;font-family:'Manrope',sans-serif;font-size:0.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;"
+         onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+        View Floor Plan
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#pricing"
+         style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.85rem 2rem;border-radius:999px;font-weight:700;font-family:'Manrope',sans-serif;font-size:0.92rem;text-decoration:none;backdrop-filter:blur(8px);"
+         onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+        Get Stall Pricing
+      </a>
+    </div>
+
+    <!-- Stat strip -->
+    <div class="stat-strip">
+      <div class="stat-strip-item"><div class="num">27,000+</div><div class="lbl">Visitors</div></div>
+      <div class="stat-strip-item"><div class="num">470+</div><div class="lbl">Exhibitors</div></div>
+      <div class="stat-strip-item"><div class="num">12+</div><div class="lbl">Countries</div></div>
+      <div class="stat-strip-item"><div class="num">&#8377;4.2B</div><div class="lbl">Market Potential</div></div>
+    </div>
+
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+    Scroll
+  </div>
+
+</section>
+
+
+<!-- ─── HERO (Exhibitor Detail) ───────────────────────────────────────────── -->
+<section class="pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 bg-surface-container-low" id="exhibitors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-16">
+
+      <div class="w-full md:w-1/2 space-y-5 text-center md:text-left">
+        <span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-xs font-bold uppercase tracking-widest text-purple-900">
+          Limited Slots Available
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight font-headline">
+          Largest
+          <span class="grad-text">Farm &amp; Farmland Expo In Banglore</span>
+        </h1>
+        <p class="text-sm sm:text-base md:text-lg text-on-surface-variant leading-relaxed max-w-lg mx-auto md:mx-0">
+          Showcase your brand to thousands of targeted visitors and generate high-quality business leads.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="#floorplan" class="btn-grad text-white px-6 py-3 rounded-full font-bold text-center text-sm sm:text-base hover:opacity-90 transition-all">
+            Explore Floor Plan
+          </a>
+          <a href="#pricing" class="bg-white px-6 py-3 rounded-full font-bold border border-outline-variant text-center text-sm sm:text-base hover:bg-surface-container-low transition-all">
+            View Pricing
+          </a>
+        </div>
+        <div class="flex justify-center md:justify-start gap-8 pt-4">
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-primary font-headline">27/41</div>
+            <div class="text-xs uppercase tracking-widest text-on-surface-variant">Stalls Booked</div>
+          </div>
+          <div class="border-l border-outline-variant pl-8">
+            <div class="text-2xl sm:text-3xl font-bold text-secondary font-headline">14</div>
+            <div class="text-xs uppercase tracking-widest text-on-surface-variant">Days Left</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/2 mt-2 md:mt-0">
+        <div class="rounded-2xl">
+          <!-- 👇 Replace YOUR_IMAGE_PATH with your actual image file path -->
+          <img
+            src="static/images/vidhan_Soudha_illustration.jpg"
+            alt="Exhibition Centre Bengaluru"
+            class="w-full h-64 sm:h-80 md:h-96 lg:h-[460px] object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── STATS BENTO ───────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-gradient-to-br from-[#2b0057] via-[#6a00ff] to-[#ff00aa] text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
+
+      <div class="rounded-2xl border border-white/20 p-6 sm:p-8 backdrop-blur-lg bg-white/5 stat-card">
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-pink-400 mb-3 font-headline">470+</h3>
+        <p class="uppercase text-xs sm:text-sm tracking-widest mb-2 font-bold opacity-70">Exhibitors</p>
+        <p class="text-white/80 text-sm sm:text-base">Leading companies, innovative agencies, and top technology providers.</p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-xl hidden lg:block">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80"
+             alt="Farm" class="w-full h-52 sm:h-64 object-cover">
+      </div>
+
+      <div class="rounded-2xl border border-white/20 p-6 sm:p-8 backdrop-blur-lg bg-white/5 stat-card">
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-pink-400 mb-3 font-headline">400+</h3>
+        <p class="uppercase text-xs sm:text-sm tracking-widest mb-2 font-bold opacity-70">Speakers</p>
+        <p class="text-white/80 text-sm sm:text-base">Best lectures, panel discussions and tech talks from renowned voices.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/20 p-6 sm:p-8 backdrop-blur-lg bg-white/5 stat-card">
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-pink-400 mb-3 font-headline">32%</h3>
+        <p class="uppercase text-xs sm:text-sm tracking-widest mb-2 font-bold opacity-70">C-Level</p>
+        <p class="text-white/80 text-sm sm:text-base">CEOs and senior management from top agri-business companies.</p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-xl hidden lg:block">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&q=80"
+             alt="Farmland" class="w-full h-52 sm:h-64 object-cover">
+      </div>
+
+      <div class="rounded-2xl border border-white/20 p-6 sm:p-8 backdrop-blur-lg bg-white/5 stat-card">
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-pink-400 mb-3 font-headline">27,000+</h3>
+        <p class="uppercase text-xs sm:text-sm tracking-widest mb-2 font-bold opacity-70">Visitors</p>
+        <p class="text-white/80 text-sm sm:text-base">Qualified professionals from the agriculture industry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── ABOUT ─────────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface-container-low" id="about">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+    <div class="flex flex-col md:flex-row gap-10 md:gap-12 items-center">
+
+      <div class="w-full md:w-1/2 space-y-5">
+        <h2 class="text-3xl sm:text-4xl font-headline font-bold text-center md:text-left">
+          About Farm &amp; Farmland Expo
+        </h2>
+        <p class="text-on-surface-variant leading-relaxed text-sm sm:text-base">
+          Farm &amp; Farmland Expo is a premier platform bringing together agricultural innovators,
+          manufacturers, suppliers, and decision-makers under one roof. Designed to accelerate
+          business growth, the expo connects exhibitors directly with high-intent buyers and industry leaders.
+        </p>
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-primary">Our Mission</h3>
+            <p class="text-on-surface-variant text-sm sm:text-base">
+              To empower agricultural businesses by providing a high-impact platform for visibility, networking, and sales growth.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-secondary">Our Vision</h3>
+            <p class="text-on-surface-variant text-sm sm:text-base">
+              To become India's most influential agri-business exhibition, driving innovation and sustainable farming practices.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/2">
+        <img
+          src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80"
+          alt="Farm Expo"
+          class="rounded-2xl shadow-xl w-full object-cover h-56 sm:h-72 md:h-80 lg:h-96"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FLOOR PLAN ────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface" id="floorplan">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 text-center">
+
+    <h2 class="text-3xl sm:text-4xl font-headline font-bold mb-3">
+      Exhibition Floor Plan
+    </h2>
+    <p class="text-on-surface-variant mb-8 sm:mb-10 text-sm sm:text-base">
+      Explore stall locations and choose your preferred space
+    </p>
+
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-outline-variant/20 bg-surface-container flex items-center justify-center min-h-[200px]">
+      <img
+        src="static/images/Floor_Plan.png"
+        alt="Expo Floor Plan"
+        class="w-full object-contain"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="hidden w-full min-h-[200px] sm:min-h-[300px] bg-surface-container items-center justify-center flex-col gap-3 text-on-surface-variant p-8">
+        <span class="material-symbols-outlined text-5xl opacity-30">map</span>
+        <span class="text-sm opacity-60 font-label">Replace "floorplan.jpg" with your floor plan image</span>
+      </div>
+    </div>
+
+    <div class="mt-10 sm:mt-14 max-w-2xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3 mb-3">
+        <div class="text-left">
+          <span class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-bold">Booking Velocity</span>
+          <h3 class="text-lg sm:text-2xl font-headline font-bold">Selling Fast: 65% Capacity Reached</h3>
+        </div>
+        <div class="text-left sm:text-right">
+          <span class="text-2xl sm:text-3xl font-headline font-extrabold text-primary">27</span>
+          <span class="text-on-surface-variant text-sm"> / 41 Booked</span>
+        </div>
+      </div>
+      <div class="h-3 sm:h-4 w-full bg-surface-container-high rounded-full overflow-hidden">
+        <div class="h-full btn-grad w-[65%] rounded-full"></div>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <a href="#pricing" class="btn-grad text-white px-6 sm:px-8 py-3 rounded-full font-bold hover:opacity-90 transition inline-block text-sm sm:text-base">
+        View Stall Pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PRICING ───────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface-container-low" id="pricing">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+
+    <div class="text-center mb-10 sm:mb-14">
+      <h2 class="text-3xl sm:text-4xl font-headline font-bold mb-3">Transparent Pricing</h2>
+      <p class="text-on-surface-variant text-sm sm:text-base">Choose the tier that best fits your brand visibility goals.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6">
+
+      <!-- Platinum -->
+      <div class="pricing-card bg-surface-container-lowest p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-secondary/10 relative">
+        <span class="absolute top-4 right-4 bg-secondary text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Best Visibility</span>
+        <div class="w-11 h-11 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-5">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">workspace_premium</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-headline font-bold mb-2">Platinum</h3>
+        <div class="text-3xl sm:text-4xl font-headline font-extrabold text-primary mb-5">&#8377;30L</div>
+        <ul class="space-y-3 text-sm text-on-surface-variant mb-7">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>36 sqm Center Area</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>4-Side Open</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>VIP Networking Access</li>
+        </ul>
+        <a href="#contact" class="block w-full py-3 rounded-full btn-grad text-white font-bold hover:opacity-90 transition-all text-center text-sm">Select Stall</a>
+      </div>
+
+      <!-- Gold -->
+      <div class="pricing-card bg-surface-container-lowest p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center text-yellow-600 mb-5">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">stars</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-headline font-bold mb-2">Gold</h3>
+        <div class="text-3xl sm:text-4xl font-headline font-extrabold text-on-surface mb-5">&#8377;25L</div>
+        <ul class="space-y-3 text-sm text-on-surface-variant mb-7">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>24 sqm Premium Slot</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>Main Aisle Frontage</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>3-Side Open</li>
+        </ul>
+        <a href="#contact" class="block w-full py-3 rounded-full btn-grad text-white font-bold hover:opacity-90 transition-all text-center text-sm">Select Stall</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card bg-surface-container-lowest p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border-2 border-primary/20 relative">
+        <span class="absolute top-4 right-4 bg-primary text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Most Popular</span>
+        <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">trending_up</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-headline font-bold mb-2">Premium</h3>
+        <div class="text-3xl sm:text-4xl font-headline font-extrabold text-primary mb-5">&#8377;7L</div>
+        <ul class="space-y-3 text-sm text-on-surface-variant mb-7">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>12 sqm Corner Slot</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>High Footfall Area</li>
+        </ul>
+        <a href="#contact" class="block w-full py-3 rounded-full btn-grad text-white font-bold hover:opacity-90 transition-all text-center text-sm">Select Stall</a>
+      </div>
+
+      <!-- Silver -->
+      <div class="pricing-card bg-surface-container-lowest p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 mb-5">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">shield</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-headline font-bold mb-2">Silver</h3>
+        <div class="text-3xl sm:text-4xl font-headline font-extrabold text-on-surface mb-5">&#8377;20L</div>
+        <ul class="space-y-3 text-sm text-on-surface-variant mb-7">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>18 sqm Entry View</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>Secondary Aisle</li>
+        </ul>
+        <a href="#contact" class="block w-full py-3 rounded-full btn-grad text-white font-bold hover:opacity-90 transition-all text-center text-sm">Select Stall</a>
+      </div>
+    </div>
+
+    <!-- Lower Tiers -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5">
+      <a href="#contact" class="bg-white/70 p-5 rounded-xl flex justify-between items-center border border-outline-variant/20 hover:shadow-md transition-all">
+        <div>
+          <div class="text-xs font-bold text-orange-600 uppercase">Power</div>
+          <div class="text-xl sm:text-2xl font-headline font-extrabold">&#8377;15L</div>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+      </a>
+      <a href="#contact" class="bg-white/70 p-5 rounded-xl flex justify-between items-center border border-outline-variant/20 hover:shadow-md transition-all">
+        <div>
+          <div class="text-xs font-bold text-green-600 uppercase">Associate</div>
+          <div class="text-xl sm:text-2xl font-headline font-extrabold">&#8377;10L</div>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+      </a>
+      <a href="#contact" class="bg-white/70 p-5 rounded-xl flex justify-between items-center border border-outline-variant/20 hover:shadow-md transition-all">
+        <div>
+          <div class="text-xs font-bold text-orange-400 uppercase">Regular</div>
+          <div class="text-xl sm:text-2xl font-headline font-extrabold">&#8377;5L</div>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+      </a>
+      <a href="#contact" class="bg-white/70 p-5 rounded-xl flex justify-between items-center border border-outline-variant/20 hover:shadow-md transition-all">
+        <div>
+          <div class="text-xs font-bold text-teal-600 uppercase">Normal</div>
+          <div class="text-xl sm:text-2xl font-headline font-extrabold">&#8377;3L</div>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── WHY EXHIBIT ────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 text-center">
+    <h2 class="text-3xl sm:text-4xl font-headline font-bold mb-8 sm:mb-12">
+      Why Exhibit at This Expo?
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-8">
+      <div class="p-6 sm:p-8 rounded-2xl bg-surface-container-low shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">group</span>
+        </div>
+        <h3 class="font-bold text-base sm:text-lg mb-2">High-Quality Leads</h3>
+        <p class="text-on-surface-variant text-sm sm:text-base">Connect directly with buyers actively looking for agri products and solutions.</p>
+      </div>
+      <div class="p-6 sm:p-8 rounded-2xl bg-surface-container-low shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mx-auto mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">visibility</span>
+        </div>
+        <h3 class="font-bold text-base sm:text-lg mb-2">Brand Visibility</h3>
+        <p class="text-on-surface-variant text-sm sm:text-base">Showcase your brand in front of thousands of targeted visitors.</p>
+      </div>
+      <div class="p-6 sm:p-8 rounded-2xl bg-surface-container-low shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">handshake</span>
+        </div>
+        <h3 class="font-bold text-base sm:text-lg mb-2">Networking Opportunities</h3>
+        <p class="text-on-surface-variant text-sm sm:text-base">Build partnerships with distributors, investors, and industry leaders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── LEAD CAPTURE ───────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface" id="contact">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 md:px-8">
+    <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-outline-variant/15">
+
+      <div class="md:w-1/2 p-8 sm:p-10 md:p-12 btn-grad text-white">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-headline font-bold mb-4 sm:mb-6">Reserve Your Consultation</h2>
+        <p class="mb-6 sm:mb-8 opacity-90 leading-relaxed text-sm sm:text-base">
+          Not sure which stall fits your needs? Our expo managers will help you pick the highest visibility spot for your budget.
+        </p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-lg">call</span>
+            <span class="text-sm sm:text-base">+91 98765 43210</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-lg">mail</span>
+            <span class="text-sm sm:text-base break-all"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d4b6bbbbbfbdbab394b2b5a6b9b1aca4bbfab7bbb9">[email&#160;protected]</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:w-1/2 p-8 sm:p-10 md:p-12">
+        <div class="space-y-5">
+          <div>
+            <label class="block text-xs font-label font-bold uppercase tracking-widest text-on-surface-variant mb-2">Company Name</label>
+            <input type="text" placeholder="AgroTech Solutions"
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 sm:p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition"/>
+          </div>
+          <div>
+            <label class="block text-xs font-label font-bold uppercase tracking-widest text-on-surface-variant mb-2">Contact Person</label>
+            <input type="text" placeholder="John Doe"
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 sm:p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition"/>
+          </div>
+          <div>
+            <label class="block text-xs font-label font-bold uppercase tracking-widest text-on-surface-variant mb-2">Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210"
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 sm:p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition"/>
+          </div>
+          <div>
+            <label class="block text-xs font-label font-bold uppercase tracking-widest text-on-surface-variant mb-2">Interested Tier</label>
+            <select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 sm:p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition">
+              <option>Select a Tier</option>
+              <option>Platinum (&#8377;30L)</option>
+              <option>Gold (&#8377;25L)</option>
+              <option>Silver (&#8377;20L)</option>
+              <option>Power (&#8377;15L)</option>
+              <option>Associate (&#8377;10L)</option>
+              <option>Premium (&#8377;7L)</option>
+              <option>Regular (&#8377;5L)</option>
+              <option>Normal (&#8377;3L)</option>
+            </select>
+          </div>
+          <button class="w-full py-3 sm:py-4 rounded-xl btn-grad text-white font-bold shadow-lg hover:shadow-xl active:scale-[0.98] transition-all text-sm sm:text-base">
+            Submit Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FAQ ───────────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-surface-container-low">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 md:px-8">
+    <h2 class="text-3xl sm:text-4xl font-headline font-bold text-center mb-8 sm:mb-12">
+      Frequently Asked Questions
+    </h2>
+    <div class="space-y-4">
+      <div class="p-5 sm:p-6 bg-white rounded-xl shadow-sm">
+        <h3 class="font-bold text-sm sm:text-base">How do I book a stall?</h3>
+        <p class="text-on-surface-variant mt-2 text-sm sm:text-base">Submit your enquiry through the form and our team will contact you to finalize your stall.</p>
+      </div>
+      <div class="p-5 sm:p-6 bg-white rounded-xl shadow-sm">
+        <h3 class="font-bold text-sm sm:text-base">Is the stall location customizable?</h3>
+        <p class="text-on-surface-variant mt-2 text-sm sm:text-base">Yes, you can choose your preferred stall from the floor plan based on availability.</p>
+      </div>
+      <div class="p-5 sm:p-6 bg-white rounded-xl shadow-sm">
+        <h3 class="font-bold text-sm sm:text-base">What facilities are included?</h3>
+        <p class="text-on-surface-variant mt-2 text-sm sm:text-base">Each stall includes basic infrastructure, branding space, and access to event services.</p>
+      </div>
+      <div class="p-5 sm:p-6 bg-white rounded-xl shadow-sm">
+        <h3 class="font-bold text-sm sm:text-base">Who will attend the expo?</h3>
+        <p class="text-on-surface-variant mt-2 text-sm sm:text-base">Farmers, distributors, agri-business owners, and industry experts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── SUPPORTERS ────────────────────────────────────────────────────────── -->
+<section class="py-16 sm:py-20 md:py-24 bg-gradient-to-b from-[#f3edf7] to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 text-center">
+    <h2 class="text-3xl sm:text-4xl font-headline font-bold text-[#4b0082] mb-3">Our Supporters</h2>
+    <p class="text-gray-600 mb-10 sm:mb-12 text-sm sm:text-base">
+      Proudly partnered with leading organizations supporting Farm &amp; Farmland Expo.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 flex items-center justify-center h-18 sm:h-24 hover:shadow-lg transition">
+        <span class="text-gray-300 text-xs font-bold uppercase tracking-widest">Partner Logo 1</span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 flex items-center justify-center h-18 sm:h-24 hover:shadow-lg transition">
+        <span class="text-gray-300 text-xs font-bold uppercase tracking-widest">Partner Logo 2</span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 flex items-center justify-center h-18 sm:h-24 hover:shadow-lg transition">
+        <span class="text-gray-300 text-xs font-bold uppercase tracking-widest">Partner Logo 3</span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 flex items-center justify-center h-18 sm:h-24 hover:shadow-lg transition">
+        <span class="text-gray-300 text-xs font-bold uppercase tracking-widest">Partner Logo 4</span>
+      </div>
+    </div>
+    <p class="mt-6 text-xs text-gray-400">Replace the placeholder boxes above with your partner logo images</p>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-surface-container text-on-surface-variant py-10 sm:py-14 pb-28 md:pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center gap-6 text-center">
+
+    <!-- Logo -->
+    <img
+      src="static/images/Logo_Farmland_1.webp"
+      alt="FarmExpo Logo"
+      class="h-14 sm:h-16 w-auto object-contain"
+    />
+
+    <!-- Nav Links -->
+    <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs font-label uppercase tracking-widest font-bold">
+      <a href="#home" class="hover:text-primary transition-colors">Home</a>
+      <a href="#about" class="hover:text-primary transition-colors">About Us</a>
+      <a href="#pricing" class="hover:text-primary transition-colors">Pricing</a>
+      <a href="#contact" class="hover:text-primary transition-colors">Contact Us</a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-xs font-label uppercase tracking-widest font-bold opacity-60">
+      &copy; 2026 Farm &amp; Farmland Expo. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ─── FLOATING WHATSAPP ──────────────────────────────────────────────────── -->
+<style>
+  @keyframes whatsapp-shake {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    65%  { transform: rotate(-12deg); }
+    70%  { transform: rotate(12deg); }
+    75%  { transform: rotate(-10deg); }
+    80%  { transform: rotate(10deg); }
+    85%  { transform: rotate(-6deg); }
+    90%  { transform: rotate(6deg); }
+    95%  { transform: rotate(-2deg); }
+  }
+  .whatsapp-btn {
+    animation: whatsapp-shake 2s ease-in-out infinite;
+  }
+</style>
+<a href="#"
+   class="whatsapp-btn fixed bottom-24 md:bottom-8 right-4 sm:right-8 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all"
+   aria-label="Chat on WhatsApp">
+  <svg class="w-8 h-8 sm:w-10 sm:h-10 fill-current" viewBox="0 0 24 24">
+    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.005c.109.004.253-.041.397.303.145.348.496 1.214.539 1.301.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.101-.177.211-.077.385.101.174.45.743.966 1.204.665.594 1.225.779 1.399.865.174.088.275.072.376-.044.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/>
+  </svg>
+</a>
+
+
+<!-- ─── STICKY MOBILE CTA ──────────────────────────────────────────────────── -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur px-4 py-3 shadow-[0_-8px_20px_rgba(0,0,0,0.08)] z-40 flex items-center justify-between border-t border-outline-variant/15 sticky-mobile-cta">
+  <div>
+    <div class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Starting at</div>
+    <div class="text-lg font-headline font-bold text-primary">&#8377;3L Onwards</div>
+  </div>
+  <a href="#contact" class="btn-grad text-white px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-all">
+    Book Now
+  </a>
+</div>
+<!-- ─── POPUP MODAL ───────────────────────────────────────────────────────── -->
+<style>
+  /* Popup backdrop */
+  #popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 2, 25, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  #popup-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+  }
+ 
+  /* Popup card */
+  #popup-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90svh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 30px 80px rgba(132,58,180,0.25);
+    transform: translateY(28px) scale(0.97);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    opacity: 0;
+    position: relative;
+  }
+  #popup-overlay.show #popup-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+ 
+  /* Close button */
+  #popup-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 10;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: background 0.2s;
+  }
+  #popup-close:hover { background: #f0e0ff; }
+ 
+  @media (min-width: 640px) {
+    #popup-card { flex-direction: row; }
+  }
+</style>
+ 
+<div id="popup-overlay" role="dialog" aria-modal="true" aria-label="Book a stall enquiry">
+  <div id="popup-card">
+ 
+    <!-- Close button -->
+    <button id="popup-close" onclick="closePopup()" aria-label="Close popup">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+ 
+    <!-- LEFT: Image + heading -->
+    <div class="relative sm:w-[42%] flex-shrink-0 flex flex-col justify-end min-h-[200px] sm:min-h-0"
+         style="background: linear-gradient(160deg,#2b0057 0%,#6a00c8 55%,#b0004a 100%);">
+ 
+      <!-- Placeholder image (replace YOUR_POPUP_IMAGE with your path) -->
+      <img
+        src="YOUR_POPUP_IMAGE"
+        alt="Farm Expo"
+        class="absolute inset-0 w-full h-full object-cover"
+        onerror="this.style.display='none';"
+      />
+ 
+      <!-- Overlay text on image -->
+      <div class="relative z-10 p-6 sm:p-8" style="background:linear-gradient(to top,rgba(10,2,25,0.85) 0%,transparent 100%);">
+        <div class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-3"
+             style="background:rgba(208,132,255,0.2);border:1px solid rgba(208,132,255,0.4);color:#e0aaff;">
+          🌾 Limited Stalls Left
+        </div>
+        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(1.3rem,3vw,1.7rem);color:#fff;line-height:1.2;margin-bottom:0.5rem;">
+          Book Your Stall at<br>
+          <span style="background:linear-gradient(135deg,#d084ff,#ff6eb4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+            Farm &amp; Farmland Expo
+          </span>
+        </h2>
+        <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;line-height:1.5;">
+          9th &amp; 10th May 2026 · Exhibition Centre, Bengaluru
+        </p>
+      </div>
+    </div>
+ 
+    <!-- RIGHT: Form -->
+    <div class="flex-1 p-6 sm:p-8 overflow-y-auto">
+ 
+      <h3 style="font-family:'Manrope',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.3rem;color:#191c1d;">
+        Reserve Your Consultation
+      </h3>
+      <p style="font-size:0.8rem;color:#5a4044;margin-bottom:1.25rem;">
+        Fill in your details and our team will reach out within 24 hours.
+      </p>
+ 
+      <div style="display:flex;flex-direction:column;gap:0.85rem;">
+ 
+        <div>
+          <label style="display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#5a4044;margin-bottom:0.3rem;">Company Name</label>
+          <input type="text" placeholder="AgroTech Solutions"
+            style="width:100%;background:#f2f4f5;border:1px solid rgba(227,189,195,0.4);border-radius:0.75rem;padding:0.7rem 1rem;font-size:0.85rem;outline:none;transition:box-shadow 0.2s;box-sizing:border-box;"
+            onfocus="this.style.boxShadow='0 0 0 3px rgba(176,0,74,0.15)'" onblur="this.style.boxShadow='none'"/>
+        </div>
+ 
+        <div>
+          <label style="display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#5a4044;margin-bottom:0.3rem;">Contact Person</label>
+          <input type="text" placeholder="John Doe"
+            style="width:100%;background:#f2f4f5;border:1px solid rgba(227,189,195,0.4);border-radius:0.75rem;padding:0.7rem 1rem;font-size:0.85rem;outline:none;transition:box-shadow 0.2s;box-sizing:border-box;"
+            onfocus="this.style.boxShadow='0 0 0 3px rgba(176,0,74,0.15)'" onblur="this.style.boxShadow='none'"/>
+        </div>
+ 
+        <div>
+          <label style="display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#5a4044;margin-bottom:0.3rem;">Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210"
+            style="width:100%;background:#f2f4f5;border:1px solid rgba(227,189,195,0.4);border-radius:0.75rem;padding:0.7rem 1rem;font-size:0.85rem;outline:none;transition:box-shadow 0.2s;box-sizing:border-box;"
+            onfocus="this.style.boxShadow='0 0 0 3px rgba(176,0,74,0.15)'" onblur="this.style.boxShadow='none'"/>
+        </div>
+ 
+        <div>
+          <label style="display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#5a4044;margin-bottom:0.3rem;">Interested Tier</label>
+          <select style="width:100%;background:#f2f4f5;border:1px solid rgba(227,189,195,0.4);border-radius:0.75rem;padding:0.7rem 1rem;font-size:0.85rem;outline:none;box-sizing:border-box;">
+            <option>Select a Tier</option>
+            <option>Platinum (&#8377;30L)</option>
+            <option>Gold (&#8377;25L)</option>
+            <option>Silver (&#8377;20L)</option>
+            <option>Power (&#8377;15L)</option>
+            <option>Associate (&#8377;10L)</option>
+            <option>Premium (&#8377;7L)</option>
+            <option>Regular (&#8377;5L)</option>
+            <option>Normal (&#8377;3L)</option>
+          </select>
+        </div>
+ 
+        <button onclick="closePopup()"
+          style="width:100%;padding:0.85rem;border-radius:0.75rem;background:linear-gradient(135deg,#843ab4,#b0004a);color:#fff;font-weight:700;font-family:'Manrope',sans-serif;font-size:0.9rem;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(176,0,74,0.3);transition:opacity 0.2s;"
+          onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+          Submit Inquiry
+        </button>
+ 
+        <p style="text-align:center;font-size:0.72rem;color:#8e6f74;">
+          🔒 Your details are safe with us. No spam, ever.
+        </p>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+<script>
+  // Show popup after 2 seconds
+  setTimeout(function () {
+    document.getElementById('popup-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }, 2000);
+ 
+  // Close popup
+  function closePopup() {
+    const overlay = document.getElementById('popup-overlay');
+    overlay.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+ 
+  // Close on backdrop click
+  document.getElementById('popup-overlay').addEventListener('click', function (e) {
+    if (e.target === this) closePopup();
+  });
+ 
+  // Close on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePopup();
+  });
+</script>
+
+</body>
+</html>
